@@ -1,0 +1,81 @@
+{
+  "name": "@vitness/fds-models",
+  "version": "1.6.0",
+  "description": "TypeScript types generated from the Fitness Data Standard (FDS) entity schemas: exercise, equipment, muscle, muscle category and body atlas. The version is the FDS release they describe.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./shared": {
+      "types": "./dist/shared.generated.d.ts",
+      "import": "./dist/shared.generated.js"
+    },
+    "./body-atlas": {
+      "types": "./dist/body-atlas.generated.d.ts",
+      "import": "./dist/body-atlas.generated.js"
+    },
+    "./equipment": {
+      "types": "./dist/equipment.generated.d.ts",
+      "import": "./dist/equipment.generated.js"
+    },
+    "./exercise": {
+      "types": "./dist/exercise.generated.d.ts",
+      "import": "./dist/exercise.generated.js"
+    },
+    "./muscle": {
+      "types": "./dist/muscle.generated.d.ts",
+      "import": "./dist/muscle.generated.js"
+    },
+    "./muscle-category": {
+      "types": "./dist/muscle-category.generated.d.ts",
+      "import": "./dist/muscle-category.generated.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --project tsconfig.build.json",
+    "generate": "vite-node scripts/generate.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "fds",
+    "fitness",
+    "data",
+    "standard",
+    "types",
+    "typescript",
+    "exercise",
+    "equipment",
+    "muscle"
+  ],
+  "author": "VITNESS",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vitness-me/fds-spec-website.git",
+    "directory": "packages/fds-models"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
