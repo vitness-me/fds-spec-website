@@ -67,6 +67,7 @@ if run_job transformer; then
   # encoder's and the models' dependencies are installed for their `prepack`.
   try "encoder npm ci (for packing)" npm --prefix packages/fds-encoder ci --no-fund --no-audit
   try "models npm ci (for packing)" npm --prefix packages/fds-models ci --no-fund --no-audit
+  MODELS_INSTALLED=1
   try "packages contain what they claim" npm run check:packages
 fi
 
@@ -115,10 +116,11 @@ if run_job schemas; then
   try "the transformer produces valid FDS" npm run check:transform
   try "prescription fixtures match their definitions" npm run check:prescription
   # The models are generated from the schemas this job checks; their tests
-  # fail when a type drifts from the current release's frozen schemas.
-  try "models npm ci" npm --prefix packages/fds-models ci --no-fund --no-audit
+  # fail when a type drifts from its release's frozen schemas. A full run
+  # already installed them for packing, in the transformer job above.
+  [[ -n "${MODELS_INSTALLED:-}" ]] || try "models npm ci" npm --prefix packages/fds-models ci --no-fund --no-audit
   try "models typecheck" npm --prefix packages/fds-models run typecheck
-  try "models match the current release" npm --prefix packages/fds-models run test:run
+  try "models match their release" npm --prefix packages/fds-models run test:run
   try "RFCs and schemas agree" npm run check:rfc
 
   # Runs the published validation commands rather than reading them, from a

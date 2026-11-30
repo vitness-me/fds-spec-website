@@ -51,11 +51,10 @@ function specification({ release, libraries = {}, frozen = true, tampered }: Tre
 
 describe('readRelease', () => {
   it('reads the schema of every typed entity at the version the release names', () => {
-    const { schemas, currentRelease } = readRelease('latest', specification());
+    const { schemas } = readRelease('latest', specification());
 
     expect(Object.keys(schemas).sort()).toEqual([...TYPED].sort());
     expect(schemas.muscle?.$id).toBe('https://spec.example.test/muscle@one.json');
-    expect(currentRelease).toBe('latest');
   });
 
   it('refuses a release the manifest does not list', () => {

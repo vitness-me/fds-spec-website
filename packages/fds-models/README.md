@@ -68,7 +68,8 @@ frozen, or whose bytes do not match their recorded hash: a version on npm cannot
 it only ever describes schemas that can no longer change.
 
 `test/drift.test.ts` fails when a committed model is not what the generator makes of the release,
-when `exports` misses a module, or when the package version is not the current FDS release.
+or when `exports` misses a module. The repository's `check:versions` fails when `FDS_RELEASE` is
+not the current FDS release.
 
 ### Moving to a new FDS release
 

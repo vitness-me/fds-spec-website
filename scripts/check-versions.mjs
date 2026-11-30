@@ -41,8 +41,9 @@
  *   5. Every count marked as a claim about this repository is true of the
  *      repository on disk.
  *   6. Every `github.com` URL naming this project names the actual git remote.
- *   7. The D31 floor: a package's `DEFAULT_SCHEMA_VERSION` is the current
- *      release. A package may lag in its own version number, never in content.
+ *   7. The D31 floor: a package's `DEFAULT_SCHEMA_VERSION`, or the
+ *      `FDS_RELEASE` its generated types describe, is the current release. A
+ *      package may lag in its own version number, never in content.
  *   8. URLs the *code* builds resolve too, not only the ones prose quotes. This
  *      repository has now shipped the same bug twice — a URL a mock proves
  *      well-formed and reality proves absent.
@@ -1052,8 +1053,10 @@ for (const pkg of await readdir(join(ROOT, 'packages'))) {
     )) {
       literals.set(name, value);
     }
-    const match = /export const DEFAULT_SCHEMA_VERSION(?::[^=]+)?\s*=\s*([^;]+);/.exec(text);
-    if (match) declaration = { file: `packages/${pkg}/${file}`, expression: match[1].trim() };
+    const match = /export const (DEFAULT_SCHEMA_VERSION|FDS_RELEASE)(?::[^=]+)?\s*=\s*([^;]+);/.exec(text);
+    if (match) {
+      declaration = { file: `packages/${pkg}/${file}`, name: match[1], expression: match[2].trim() };
+    }
   }
 
   if (!declaration) continue;
@@ -1066,13 +1069,13 @@ for (const pkg of await readdir(join(ROOT, 'packages'))) {
 
   if (resolved === undefined) {
     note(
-      `${declaration.file}: DEFAULT_SCHEMA_VERSION is \`${expression}\`, which this check ` +
+      `${declaration.file}: ${declaration.name} is \`${expression}\`, which this check ` +
         'cannot resolve to a version.\n' +
         '    Assign it a string literal, or a constant this package exports as one.'
     );
   } else if (resolved !== manifest.currentRelease) {
     note(
-      `${declaration.file}: DEFAULT_SCHEMA_VERSION is ${resolved}; the current release is ` +
+      `${declaration.file}: ${declaration.name} is ${resolved}; the current release is ` +
         `${manifest.currentRelease}.\n` +
         '    A package may lag in its own version number. It may not lag in the release it ' +
         'targets — D31.'

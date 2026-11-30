@@ -434,16 +434,10 @@ until it is updated. That is the design, not a defect.
 - The changelog gets an entry. See `specification/governance/CONTRIBUTING.md` for
   the marker rules; do not put count markers in the changelog.
 - **`@vitness/fds-models` moves to the release, after the freeze.** Its version
-  *is* the FDS release its types describe, and its tests, in the required
-  `Schemas` check, fail while it is behind the current release:
-
-  ```
-  FDS release <new> is out: set "version" to <new> in package.json and package-lock.json, run npm run generate, and add its CHANGELOG section
-  ```
-
-  Generation reads only frozen schemas, which is why it follows step 5. In
-  `packages/fds-models`, follow the README's *Moving to a new FDS release*. The
-  merge then publishes the types for the new release (flow 3).
+  is the release its types describe, and `check:versions` fails while its
+  generated `FDS_RELEASE` is behind. Generation reads only frozen schemas, which
+  is why this follows step 5: see *Moving to a new FDS release* in
+  `packages/fds-models/README.md`.
 
 Marker syntax and scope are documented for authors in
 `specification/governance/CONTRIBUTING.md` — read it rather than copying a marker

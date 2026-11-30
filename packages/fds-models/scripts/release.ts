@@ -23,17 +23,13 @@ export const isGenerated = (file: string) => file.endsWith('.generated.ts');
 export const TYPED = ['body-atlas', 'equipment', 'exercise', 'muscle', 'muscle-category'];
 
 /**
- * What a release names that the package does not type yet, and why. A release that names anything
- * outside this and `TYPED` fails generation, so a new entity is a decision rather than an omission.
+ * What a release names that the package does not type yet; the README says why. A release that
+ * names anything outside this and `TYPED` fails generation, so a new entity is a decision rather
+ * than an omission.
  */
-export const UNTYPED: Record<string, string> = {
-  workout: 'uses oneOf, const and not, which the generator does not type',
-  program: 'uses oneOf, allOf, anyOf, const and not, which the generator does not type',
-  prescription: 'a library of definitions with no root document, using oneOf, const and not',
-};
+export const UNTYPED = new Set(['workout', 'program', 'prescription']);
 
 interface Manifest {
-  currentRelease: string;
   releases: Record<string, { entities: Record<string, string>; libraries?: Record<string, string> }>;
   schemas: Record<string, { versions: Record<string, { path?: string }> }>;
 }
@@ -59,7 +55,7 @@ export function readRelease(release: string, specification = SPECIFICATION) {
   const versions: Record<string, string> = { ...named.entities, ...named.libraries };
 
   for (const name of Object.keys(versions))
-    if (!TYPED.includes(name) && !(name in UNTYPED))
+    if (!TYPED.includes(name) && !UNTYPED.has(name))
       throw new Error(`FDS release ${release} names ${name}, which this package neither types nor lists in UNTYPED.`);
 
   const schemas: Record<string, JsonSchema> = {};
@@ -78,5 +74,5 @@ export function readRelease(release: string, specification = SPECIFICATION) {
     schemas[name] = JSON.parse(bytes.toString('utf8')) as JsonSchema;
   }
 
-  return { schemas, currentRelease: manifest.currentRelease };
+  return { schemas };
 }

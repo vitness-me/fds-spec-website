@@ -131,6 +131,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          # The two packages this job installs below.
+          cache-dependency-path: |
+            packages/fds-transformer/package-lock.json
+            packages/fds-models/package-lock.json
 
       # specification/schemas/ is generated from specification/schema-sources/.
       # Rebuilding and diffing catches both a hand-edit to a published schema and
@@ -185,10 +190,10 @@ jobs:
 
       # @vitness/fds-models is generated from the schemas this job checks, and
       # its version is the FDS release it types. Its tests fail when a committed
-      # type is not what the generator makes of that release's frozen schemas,
-      # and when the package is not at the current release, so a release that
-      # leaves the published types behind fails here, in a required check.
-      - name: Verify the FDS models are generated from the current release
+      # type is not what the generator makes of that release's frozen schemas;
+      # check:versions, below, fails when that release is not the current one.
+      # Both run here, in a required check.
+      - name: Verify the FDS models are what the generator makes of their release
         working-directory: packages/fds-models
         run: |
           npm ci

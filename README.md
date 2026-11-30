@@ -119,7 +119,7 @@ the exceptions — those are hand-written.
 | [`@vitness/fds-encoder`](./packages/fds-encoder) | CLI and library that checks, writes, compares and builds the structural keys `fxi`, `fxe`, `fxm` and `fxmg`, and matches keyed records across catalogs. [Docs](https://spec.vitness.me/docs/tools/encoder). |
 | [`@vitness/fds-models`](./packages/fds-models) | TypeScript types generated from the entity schemas. Its version is the FDS release the types describe. |
 
-All four are published to npm. Merging a version bump to `main` publishes that package,
+Each is published to npm. Merging a version bump to `main` publishes that package,
 with provenance, and tags and releases it — see [`RELEASE.md`](./RELEASE.md).
 
 ## Development

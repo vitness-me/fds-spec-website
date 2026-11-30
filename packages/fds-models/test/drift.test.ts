@@ -9,21 +9,11 @@ import { isGenerated, PACKAGE_JSON, packageVersion, readRelease, SRC_DIR } from 
  * Drift guard. The package's version names an FDS release, and `src/` is what the generator makes
  * of the frozen schemas that release names in `specification/releases.json`. Editing a model by
  * hand, moving the version without regenerating, or a schema changing under the models all fail
- * here.
+ * here. That the release is the current one is the D31 floor, which `check:versions` enforces on
+ * the generated `FDS_RELEASE`.
  */
 const release = packageVersion();
-const { schemas, currentRelease } = readRelease(release);
-const expected = generateModels(release, schemas);
-
-describe('the package version', () => {
-  it('is the current FDS release, so the published types never lag the standard', () => {
-    expect(
-      release,
-      `FDS release ${currentRelease} is out: set "version" to ${currentRelease} in package.json and ` +
-        'package-lock.json, run npm run generate, and add its CHANGELOG section',
-    ).toBe(currentRelease);
-  });
-});
+const expected = generateModels(release, readRelease(release).schemas);
 
 describe('generated models', () => {
   it.each(Object.keys(expected))('%s is what the generator makes of the release', (file) => {

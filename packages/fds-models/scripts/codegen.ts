@@ -86,7 +86,6 @@ const defsOf = (schema: JsonSchema) => (schema.$defs ?? {}) as Record<string, Js
  */
 export function generateModels(release: string, schemas: Record<string, JsonSchema>): Record<string, string> {
   const entities = Object.keys(schemas).sort();
-  const defsOfEntity = (entity: string) => defsOf(schemas[entity] ?? {});
   const shared = newModule();
   const modules = new Map(entities.map((e) => [e, newModule()]));
   const emitted = new Set<string>();
@@ -94,7 +93,7 @@ export function generateModels(release: string, schemas: Record<string, JsonSche
   // A definition two schemas declare is emitted once, in the shared module, and must read the same in both.
   const defOwners = new Map<string, { entity: string; json: string; count: number }>();
   for (const entity of entities) {
-    for (const [def, schema] of Object.entries(defsOfEntity(entity))) {
+    for (const [def, schema] of Object.entries(defsOf(schemas[entity] ?? {}))) {
       const json = canonicalJson(schema);
       const seen = defOwners.get(def);
       if (!seen) defOwners.set(def, { entity, json, count: 1 });
@@ -138,7 +137,7 @@ export function generateModels(release: string, schemas: Record<string, JsonSche
         throw new Error(`${at}: a $ref may only carry a description beside it.`);
       if (!schema.$ref.startsWith(DEF_PREFIX)) throw new Error(`${at}: unsupported $ref "${schema.$ref}".`);
       const def = schema.$ref.slice(DEF_PREFIX.length);
-      if (!(def in defsOfEntity(entity))) throw new Error(`${at}: $ref "${schema.$ref}" resolves to nothing.`);
+      if (!(def in defsOf(schemas[entity] ?? {}))) throw new Error(`${at}: $ref "${schema.$ref}" resolves to nothing.`);
       const ref = typeNameOfDef(def);
       if (module === shared && !isShared(def)) throw new Error(`${at}: a shared definition refers to $defs/${def}, which only ${entity} declares.`);
       if (isShared(def) && module !== shared) module.sharedImports.add(ref);
