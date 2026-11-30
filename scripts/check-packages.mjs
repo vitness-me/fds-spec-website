@@ -101,7 +101,7 @@
  * extracted tree instead, so the shipped files run against the same dependency
  * tree CI tested and publishing installs.
  *
- *   node scripts/check-packages.mjs             both packages
+ *   node scripts/check-packages.mjs             every package
  *   node scripts/check-packages.mjs transformer just one
  *   node scripts/check-packages.mjs --self-test prove the rules can fail
  */
@@ -112,6 +112,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readdirSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -122,7 +123,16 @@ import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadManifest, manifestProblems, ROOT } from './lib/releases.mjs';
 
-const PACKAGES = ['fds-transformer', 'fds-skill', 'fds-encoder'];
+/**
+ * Every package `publish.yml` would publish: each directory under packages/
+ * whose manifest is not `private`, read off disk the way `publish-plan.mjs`
+ * reads it, so a new package is checked without this file being edited.
+ */
+const PACKAGES = readdirSync(join(ROOT, 'packages'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, 'packages', entry.name, 'package.json')))
+  .filter((entry) => JSON.parse(readFileSync(join(ROOT, 'packages', entry.name, 'package.json'), 'utf8')).private !== true)
+  .map((entry) => entry.name)
+  .sort();
 
 /** Extensions Node will load as a module. Anything else is not an entry point. */
 const LOADABLE = new Set(['.js', '.mjs', '.cjs', '.node']);

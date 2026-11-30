@@ -4,8 +4,8 @@ Three things get shipped from this repository, and they ship differently:
 
 1. a schema or specification change merged to `main`;
 2. a new FDS **spec release**;
-3. the npm packages `@vitness/fds-transformer`, `@vitness/fds-skill` and
-   `@vitness/fds-encoder`.
+3. the npm packages `@vitness/fds-transformer`, `@vitness/fds-skill`,
+   `@vitness/fds-encoder` and `@vitness/fds-models`.
 
 Each flow below says what is automatic, what needs a human, what proves the step
 worked, and what cannot be undone.
@@ -433,6 +433,11 @@ until it is updated. That is the design, not a defect.
   page must exist, carry frontmatter, and appear in `website/sidebars.ts`.
 - The changelog gets an entry. See `specification/governance/CONTRIBUTING.md` for
   the marker rules; do not put count markers in the changelog.
+- **`@vitness/fds-models` moves to the release, after the freeze.** Its version
+  is the release its types describe, and `check:versions` fails while its
+  generated `FDS_RELEASE` is behind. Generation reads only frozen schemas, which
+  is why this follows step 5: see *Moving to a new FDS release* in
+  `packages/fds-models/README.md`.
 
 Marker syntax and scope are documented for authors in
 `specification/governance/CONTRIBUTING.md` — read it rather than copying a marker
@@ -480,10 +485,11 @@ post-deploy run waits before checking and retries twice before failing.
 
 ## Flow 3 — publishing an npm package
 
-`@vitness/fds-transformer`, `@vitness/fds-skill` and `@vitness/fds-encoder` are
-published by `.github/workflows/publish.yml`, automatically, on every push to
-`main`. A package is published when the version in its `package.json` is not on
-npm yet. Bumping the version is the release; there is no tag to push.
+`@vitness/fds-transformer`, `@vitness/fds-skill`, `@vitness/fds-encoder` and
+`@vitness/fds-models` are published by `.github/workflows/publish.yml`,
+automatically, on every push to `main`. A package is published when the version
+in its `package.json` is not on npm yet. Bumping the version is the release;
+there is no tag to push.
 
 ### Order matters
 
@@ -495,6 +501,12 @@ tarball and asks the packed build to resolve *every* release the manifest names
 with `fetch` disabled. A package built from a commit whose manifest and bundles
 disagree fails there. The skill documents a release, so it follows the same
 order.
+
+`@vitness/fds-models` has no version of its own to choose: its version is the
+FDS release it types, and it moves in the pull request that cuts
+the release (flow 2, step 6). A fix to the generated types alone cannot be
+published under a release that is already on npm; it ships with the next
+release.
 
 ### 1. Bump the version — the human gate
 
@@ -685,13 +697,13 @@ directory.
    This version has no provenance attestation, which only a CI publish adds.
    Then remove the checkout: `git worktree remove --force /tmp/fds-encoder-placeholder`.
 
-3. **Add the trusted publisher to all three packages, right before merging.**
+3. **Add the trusted publisher to every package, right before merging.**
    On npmjs.com, open each package → **Settings** → **Trusted Publisher**,
    remove any entry that names another workflow file, and add one with the
    values in the table, environment `npm`. Or:
 
    ```bash
-   for pkg in @vitness/fds-transformer @vitness/fds-skill @vitness/fds-encoder; do
+   for pkg in @vitness/fds-transformer @vitness/fds-skill @vitness/fds-encoder @vitness/fds-models; do
      npx npm@11 trust list "$pkg"
      npx npm@11 trust github "$pkg" --repo vitness-me/fds-spec-website --file publish.yml --env npm --allow-publish
    done
