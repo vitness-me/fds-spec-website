@@ -35,10 +35,12 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          # The encoder's lockfile too: the packaging check below installs it.
+          # The encoder's and the models' lockfiles too: the packaging check
+          # below installs them.
           cache-dependency-path: |
             packages/fds-transformer/package-lock.json
             packages/fds-encoder/package-lock.json
+            packages/fds-models/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -62,12 +64,14 @@ jobs:
       #
       # Here rather than in the schemas job because packing runs `prepack`,
       # which needs the dependencies and the build this job already has. It
-      # covers the skill and the encoder too; the skill needs neither, and the
-      # encoder's dependencies are installed here for its `prepack`.
+      # covers the skill, the encoder and the models too; the skill needs
+      # neither, and the encoder's and the models' dependencies are installed
+      # here for their `prepack`.
       - name: Verify the packages contain what they claim
         working-directory: .
         run: |
           npm --prefix packages/fds-encoder ci
+          npm --prefix packages/fds-models ci
           npm run check:packages
 
   encoder:
@@ -178,6 +182,18 @@ jobs:
           npm --prefix packages/fds-transformer ci
           npm --prefix packages/fds-transformer run build
           npm run check:transform
+
+      # @vitness/fds-models is generated from the schemas this job checks, and
+      # its version is the FDS release it types. Its tests fail when a committed
+      # type is not what the generator makes of that release's frozen schemas,
+      # and when the package is not at the current release, so a release that
+      # leaves the published types behind fails here, in a required check.
+      - name: Verify the FDS models are generated from the current release
+        working-directory: packages/fds-models
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test:run
 
       # An RFC that promises a field the schema rejects, or a schema that carries
       # one no RFC explains, has shipped here twice. Nothing read both until now.
