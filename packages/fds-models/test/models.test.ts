@@ -94,7 +94,7 @@ export const rejected = [
 ];
 
 describe('generated models', () => {
-  it('list every enum value the schema allows', () => {
+  it('include the movement the sample exercise uses', () => {
     expect(FDS_MOVEMENT_VALUES).toContain(benchPress.classification.movement);
   });
 });

@@ -1,38 +1,38 @@
 {
   "name": "@vitness/fds-models",
   "version": "1.6.0",
-  "description": "TypeScript types generated from the Fitness Data Standard (FDS) entity schemas: exercise, equipment, muscle, muscle category and body atlas. The version is the FDS release they describe.",
+  "description": "TypeScript types generated from the Fitness Data Standard (FDS) entity schemas. The version is the FDS release they describe.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./shared": {
       "types": "./dist/shared.generated.d.ts",
-      "import": "./dist/shared.generated.js"
+      "default": "./dist/shared.generated.js"
     },
     "./body-atlas": {
       "types": "./dist/body-atlas.generated.d.ts",
-      "import": "./dist/body-atlas.generated.js"
+      "default": "./dist/body-atlas.generated.js"
     },
     "./equipment": {
       "types": "./dist/equipment.generated.d.ts",
-      "import": "./dist/equipment.generated.js"
+      "default": "./dist/equipment.generated.js"
     },
     "./exercise": {
       "types": "./dist/exercise.generated.d.ts",
-      "import": "./dist/exercise.generated.js"
+      "default": "./dist/exercise.generated.js"
     },
     "./muscle": {
       "types": "./dist/muscle.generated.d.ts",
-      "import": "./dist/muscle.generated.js"
+      "default": "./dist/muscle.generated.js"
     },
     "./muscle-category": {
       "types": "./dist/muscle-category.generated.d.ts",
-      "import": "./dist/muscle-category.generated.js"
+      "default": "./dist/muscle-category.generated.js"
     }
   },
   "files": [

@@ -1035,17 +1035,23 @@ if (!label) {
 
 // ── rule 7 — the D31 floor ───────────────────────────────────────────────────
 
+// Each name is expected somewhere: the transformer's default target release,
+// and the release the models are generated from. Checked by name, so renaming
+// one cannot hide behind the other still being found.
+const FLOOR_NAMES = ['DEFAULT_SCHEMA_VERSION', 'FDS_RELEASE'];
+const floorsFound = new Set();
 let floorsChecked = 0;
 for (const pkg of await readdir(join(ROOT, 'packages'))) {
+  // Production sources only: a test fixture may declare any release it likes.
   const sources = (await filesUnder(`packages/${pkg}`)).filter(
     (file) =>
       CODE_EXTENSIONS.has(file.slice(file.lastIndexOf('.'))) &&
-      !file.split('/').some((segment) => SKIP_DIRS.has(segment)) &&
+      !file.split('/').some((segment) => SKIP_DIRS.has(segment) || segment === 'test') &&
       !file.endsWith('.test.ts')
   );
 
   const literals = new Map(); // exported const name -> string literal
-  let declaration = null;
+  const declarations = [];
   for (const file of sources) {
     const text = await readFile(join(ROOT, `packages/${pkg}/${file}`), 'utf8');
     for (const [, name, value] of text.matchAll(
@@ -1053,41 +1059,47 @@ for (const pkg of await readdir(join(ROOT, 'packages'))) {
     )) {
       literals.set(name, value);
     }
-    const match = /export const (DEFAULT_SCHEMA_VERSION|FDS_RELEASE)(?::[^=]+)?\s*=\s*([^;]+);/.exec(text);
-    if (match) {
-      declaration = { file: `packages/${pkg}/${file}`, name: match[1], expression: match[2].trim() };
+    // A string literal or a constant's name, every one of them. A template
+    // literal is not a declaration but source that writes one, as the models'
+    // generator does.
+    for (const [, name, expression] of text.matchAll(
+      /export const (DEFAULT_SCHEMA_VERSION|FDS_RELEASE)(?::[^=]+)?\s*=\s*('[^']*'|[A-Z][A-Z0-9_]*)\s*;/g
+    )) {
+      declarations.push({ file: `packages/${pkg}/${file}`, name, expression });
     }
   }
 
-  if (!declaration) continue;
-  floorsChecked += 1;
+  for (const declaration of declarations) {
+    floorsChecked += 1;
+    floorsFound.add(declaration.name);
 
-  const expression = declaration.expression;
-  const resolved = /^'([^']*)'$/.test(expression)
-    ? expression.slice(1, -1)
-    : literals.get(expression);
+    const expression = declaration.expression;
+    const resolved = /^'([^']*)'$/.test(expression)
+      ? expression.slice(1, -1)
+      : literals.get(expression);
 
-  if (resolved === undefined) {
-    note(
-      `${declaration.file}: ${declaration.name} is \`${expression}\`, which this check ` +
-        'cannot resolve to a version.\n' +
-        '    Assign it a string literal, or a constant this package exports as one.'
-    );
-  } else if (resolved !== manifest.currentRelease) {
-    note(
-      `${declaration.file}: ${declaration.name} is ${resolved}; the current release is ` +
-        `${manifest.currentRelease}.\n` +
-        '    A package may lag in its own version number. It may not lag in the release it ' +
-        'targets — D31.'
-    );
+    if (resolved === undefined) {
+      note(
+        `${declaration.file}: ${declaration.name} is \`${expression}\`, which this check ` +
+          'cannot resolve to a version.\n' +
+          '    Assign it a string literal, or a constant this package exports as one.'
+      );
+    } else if (resolved !== manifest.currentRelease) {
+      note(
+        `${declaration.file}: ${declaration.name} is ${resolved}; the current release is ` +
+          `${manifest.currentRelease}.\n` +
+          '    A package may lag in its own version number. It may not lag in the release it ' +
+          'targets — D31.'
+      );
+    }
   }
 }
 
-if (!floorsChecked) {
+for (const name of FLOOR_NAMES.filter((name) => !floorsFound.has(name))) {
   note(
-    'No package declares DEFAULT_SCHEMA_VERSION.\n' +
+    `No package declares ${name}.\n` +
       '    The D31 floor is checked by finding that declaration; if it is renamed, this check ' +
-      'silently stops checking anything.'
+      'silently stops checking it.'
   );
 }
 

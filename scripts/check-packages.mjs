@@ -101,7 +101,7 @@
  * extracted tree instead, so the shipped files run against the same dependency
  * tree CI tested and publishing installs.
  *
- *   node scripts/check-packages.mjs             both packages
+ *   node scripts/check-packages.mjs             every package
  *   node scripts/check-packages.mjs transformer just one
  *   node scripts/check-packages.mjs --self-test prove the rules can fail
  */
@@ -130,7 +130,7 @@ import { loadManifest, manifestProblems, ROOT } from './lib/releases.mjs';
  */
 const PACKAGES = readdirSync(join(ROOT, 'packages'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, 'packages', entry.name, 'package.json')))
-  .filter((entry) => !JSON.parse(readFileSync(join(ROOT, 'packages', entry.name, 'package.json'), 'utf8')).private)
+  .filter((entry) => JSON.parse(readFileSync(join(ROOT, 'packages', entry.name, 'package.json'), 'utf8')).private !== true)
   .map((entry) => entry.name)
   .sort();
 

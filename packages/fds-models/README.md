@@ -1,8 +1,8 @@
 # @vitness/fds-models
 
-TypeScript types for the entity schemas of the Fitness Data Standard (FDS): exercise, equipment,
-muscle, muscle category and body atlas, plus the definitions they share (`FdsCanonical`,
-`FdsMetadata`, `FdsMedia`, `FdsStatus`, `FdsMetricUnit` and the structural key fields).
+TypeScript types for the entity schemas of the Fitness Data Standard (FDS), one module per entity,
+plus the definitions they share (`FdsCanonical`, `FdsMetadata`, `FdsMedia`, `FdsStatus`,
+`FdsMetricUnit` and the structural key fields).
 
 The types are generated from the published schemas, never written by hand. The package holds
 types and the constants they derive from (enum values and each schema's `$id`), and nothing else:
@@ -28,7 +28,7 @@ import type { FdsBodyAtlas } from '@vitness/fds-models/body-atlas';
 ```
 
 Each module has its own entry too: `./exercise`, `./equipment`, `./muscle`, `./muscle-category`,
-`./body-atlas` and `./shared`. A consumer that must not see exercise types imports `./body-atlas`
+`./body-atlas` and `./shared`; the tests hold this list to the package's `exports`. A consumer that must not see exercise types imports `./body-atlas`
 and `./shared` only.
 
 ## What is generated
@@ -40,15 +40,16 @@ and `./shared` only.
 | Inline object | `<Parent><Property>`, such as `FdsExerciseClassification` |
 | Array item object | Singular of the property, such as `views` → `FdsBodyAtlasView` or `categories` → `…Category`, else `<Name>Item` |
 | String `enum` | `FDS_<NAME>_VALUES` (`as const`) and the union `Fds<Name>` derived from it |
-| `additionalProperties: true` | An index signature, or `Record<string, unknown>` when no property is declared |
+| `additionalProperties` absent or `true` | An index signature, or `Record<string, unknown>` when no property is declared |
 | `description`, `default`, `pattern`, `format`, bounds, array item bounds | The doc comment |
 
-The generator throws on any JSON Schema keyword outside that list, on a `$ref` with sibling
-keywords, on a `required` name that is not a property, and on an identifier that is invalid or
+The generator throws on any JSON Schema keyword outside that list, on a `$ref` with a sibling
+keyword other than `description`, on a `required` name that is not a property, and on an identifier that is invalid or
 taken twice. A schema it cannot type exactly fails generation instead of producing a looser type.
 
 Workout, program and the prescription library are not typed yet: their schemas use `oneOf`,
-`allOf`, `anyOf`, `const` and `not`, which the generator does not express.
+`allOf`, `anyOf`, `const` and `not`, which the generator does not express. The tests hold that
+sentence to the generator's list.
 
 ## Development
 
