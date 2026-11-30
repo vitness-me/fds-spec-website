@@ -1059,12 +1059,14 @@ for (const pkg of await readdir(join(ROOT, 'packages'))) {
     )) {
       literals.set(name, value);
     }
-    // A string literal or a constant's name, every one of them. A template
-    // literal is not a declaration but source that writes one, as the models'
-    // generator does.
-    for (const [, name, expression] of text.matchAll(
-      /export const (DEFAULT_SCHEMA_VERSION|FDS_RELEASE)(?::[^=]+)?\s*=\s*('[^']*'|[A-Z][A-Z0-9_]*)\s*;/g
+    // Every one of them. An initializer that interpolates is not a
+    // declaration but source that writes one, as the models' generator does;
+    // anything else this check cannot resolve is reported below, not skipped.
+    for (const [, name, initializer] of text.matchAll(
+      /export const (DEFAULT_SCHEMA_VERSION|FDS_RELEASE)(?::[^=]+)?\s*=\s*([^;]+);/g
     )) {
+      const expression = initializer.trim();
+      if (expression.includes('${')) continue;
       declarations.push({ file: `packages/${pkg}/${file}`, name, expression });
     }
   }
@@ -1074,7 +1076,7 @@ for (const pkg of await readdir(join(ROOT, 'packages'))) {
     floorsFound.add(declaration.name);
 
     const expression = declaration.expression;
-    const resolved = /^'([^']*)'$/.test(expression)
+    const resolved = /^(['"])[^'"]*\1$/.test(expression)
       ? expression.slice(1, -1)
       : literals.get(expression);
 

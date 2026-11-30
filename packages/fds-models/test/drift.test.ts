@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { generateModels } from '../scripts/codegen.js';
-import { isGenerated, PACKAGE_JSON, packageVersion, readRelease, SRC_DIR, UNTYPED } from '../scripts/release.js';
+import { isGenerated, PACKAGE_JSON, packageVersion, readRelease, SRC_DIR, TYPED, UNTYPED } from '../scripts/release.js';
 
 /**
  * Drift guard. The package's version names an FDS release, and `src/` is what the generator makes
@@ -51,6 +51,8 @@ describe('generated models', () => {
     const untyped = /^(.*) (?:is|are) not typed yet/m.exec(readme)?.[1] ?? '';
 
     expect([...new Set(readme.match(/`\.\/[a-z-]+`/g)?.map((s) => s.slice(1, -1)))].sort()).toEqual(subpaths.sort());
-    expect(untyped.toLowerCase().match(/[a-z-]+/g)?.filter((word) => UNTYPED.has(word)).sort()).toEqual([...UNTYPED].sort());
+    const named = new Set([...TYPED, ...UNTYPED]);
+
+    expect(untyped.toLowerCase().match(/[a-z-]+/g)?.filter((word) => named.has(word)).sort()).toEqual([...UNTYPED].sort());
   });
 });
