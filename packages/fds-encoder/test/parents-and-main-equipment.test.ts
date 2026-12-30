@@ -56,10 +56,40 @@ describe('syntax', () => {
 describe('one main-equipment rule for the tool and the checker', () => {
   test('an implement of unknown kind beats a support', () => {
     expect(mainEquipment({ l: '?@hands', s: 'wall@back' }).fxe).toBe('FXE=1.0S/k:imp/f:?');
-    expect(mainEquipment({ l: '?', s: 'wall@back' }).fxe).toBe('FXE=1.0S/k:sup/f:wall');
+    expect(mainEquipment({ l: '?', s: 'bench@back' }).fxe).toBe('FXE=1.0S/k:sup/f:bench');
     expect(mainEquipment({ l: 'band@hands+bell.dumb@hands' }).token).toBe('bell.dumb');
     expect(mainEquipment({ l: 'bell.dumb@hands+cable@hands' }).token).toBe('cable');
     expect(mainEquipment({ l: 'none' }).fxe).toBe('FXE=1.0S/k:none');
+  });
+});
+
+describe('furniture is never the main equipment', () => {
+  const NONE = 'FXE=1.0S/k:none';
+  const of = (body: string): string => mainEquipment(parseFxi(`FXI=1.0S/${body}`).layers).fxe;
+  test('a wall is passed over like the floor', () => {
+    expect(of('m:=hip.ext+kn.ext/o:standing/s:wall@back/l:none')).toBe(NONE);
+    expect(of('m:=hip.ext+kn.ext/o:standing/s:wall@back/l:?')).toBe('FXE=1.0S/k:?');
+    expect(mainEquipment({ l: 'none', s: 'bench@feet+wall@hands' }).token).toBe('bench');
+    expect(mainEquipment({ l: 'none', s: 'floor@hands+wall@feet' }).fxe).toBe(NONE);
+  });
+  test('a chair that only steadies the hands of a standing or kneeling body is passed over', () => {
+    for (const o of ['standing', 'standing.bent', 'kneeling', 'kneeling.half']) expect(of(`m:hip.ext/o:${o}/s:chair@hands/l:none/x:u`), o).toBe(NONE);
+    expect(of('m:hip.ext/o:standing/s:chair@hands+floor@feet/l:none')).toBe(NONE);
+  });
+  test('a chair that carries the body is the main equipment', () => {
+    for (const body of [
+      'm:el.ext+sh.ext/o:seated/s:chair@hands/l:none',
+      'm:hip.ext+kn.ext/o:standing/s:chair@feet/l:none',
+      'm:el.ext+sh.hadd/o:prone/s:chair@hands+floor@feet/l:none',
+      'm:hip.ext/o:standing/s:chair/l:none',
+    ]) expect(of(body), body).toBe('FXE=1.0S/k:sup/f:chair');
+  });
+  test('a chair for the hands is not a brace when another support carries the body', () => {
+    expect(of('m:hip.ext/o:standing/s:chair@hands+dome.up@feet/l:none')).toBe('FXE=1.0S/k:sup/f:chair');
+  });
+  test('a chair counts as a brace only when the start is known', () => {
+    expect(mainEquipment({ l: 'none', s: 'chair@hands' }).token).toBe('chair');
+    expect(mainEquipment({ l: 'none', s: 'chair@hands', o: 'standing' }).token).toBe('none');
   });
 });
 

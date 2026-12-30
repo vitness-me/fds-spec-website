@@ -1,6 +1,6 @@
 {
   "name": "@vitness/fds-encoder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check, write, compare and build the structural keys of the Fitness Data Standard (FDS): exercise, equipment, muscle and muscle category keys",
   "type": "module",
   "main": "./dist/index.js",

@@ -88,7 +88,7 @@ mainEquipment(parseFxi(squat).layers ?? {});
 | Funkcija | Vraća |
 |----------|---------|
 | `crossCheck(fxi, fxe)` | Listu `{ code, message }`, praznu kada se dva ključa slažu |
-| `mainEquipment(layers)` | Glavnu opremu vežbe iz njenih slojeva `l` i `s`: `{ token, fxe }`, kod ključa vežbe koji je imenuje, kada takav postoji, i ključ opreme koji on zamenjuje |
+| `mainEquipment(layers)` | Glavnu opremu vežbe iz njenih slojeva `l`, `s` i `o`: `{ token, fxe }`, kod ključa vežbe koji je imenuje, kada takav postoji, i ključ opreme koji on zamenjuje |
 
 ## Mišići i kategorije {#muscles-and-categories}
 

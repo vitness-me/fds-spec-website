@@ -591,7 +591,7 @@ Ključ vežbe i ključ njene glavne opreme mogu se proveriti jedan prema drugom.
 2. stanica u `l`: `cable`, `smith` ili `landmine`;
 3. rekvizit u `l`. Kada ih ima više, onaj koji je prvi naveden u [tabeli rekvizita](#form-f): `l:band@hands+bell.dumb@hands` daje `bell.dumb`;
 4. rekvizit nepoznatog tipa, kao `?@chest`, koji daje `FXE=1.0S/k:imp/f:?`;
-5. oslonac u `s` koji nije pod, onaj koji je prvi naveden u tabeli oslonaca;
+5. oslonac u `s` koji je oprema, onaj koji je prvi naveden u tabeli oslonaca. Pod i zid nikada nisu oprema. Nije ni stolica koja služi samo za pridržavanje: `chair@hands` dok telo stoji ili kleči na podu;
 6. `FXE=1.0S/k:none` za `l:none`;
 7. kada ništa drugo ne važi, `FXE=1.0S/k:?`.
 

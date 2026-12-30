@@ -591,7 +591,7 @@ Una clave de ejercicio y la clave de su equipamiento principal pueden comprobars
 2. una estación en `l`: `cable`, `smith` o `landmine`;
 3. un implemento en `l`. Si hay varios, el que aparece primero en la [tabla de implementos](#form-f): `l:band@hands+bell.dumb@hands` da `bell.dumb`;
 4. un implemento de tipo desconocido, como `?@chest`, que da `FXE=1.0S/k:imp/f:?`;
-5. un apoyo en `s` distinto del suelo, el que aparece primero en la tabla de apoyos;
+5. un apoyo en `s` que sea equipamiento, el que aparece primero en la tabla de apoyos. El suelo y una pared nunca son equipamiento. Tampoco lo es una silla usada como sostén: `chair@hands` mientras el cuerpo está de pie o de rodillas en el suelo;
 6. `FXE=1.0S/k:none` para `l:none`;
 7. cuando no se aplica nada más, `FXE=1.0S/k:?`.
 

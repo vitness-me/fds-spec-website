@@ -13,6 +13,7 @@ The format is inspired by Keep a Changelog, and the project adheres to Semantic 
 ## [Unreleased]
 - Extension namespace policy (draft).
 - Conformance cases for the four structural keys, in `specification/conformance/structural-keys/`.
+- A wall, and a chair held as a brace, are never an exercise's main equipment, as the floor already was not. No key is written differently, and no schema changes.
 
 ## Schema release — exercise 1.2.0, equipment 1.2.0, workout 1.2.0, muscle 1.1.0, muscle-category 1.1.0, prescription 1.1.0, program 1.1.0 (2026-11-26)
 

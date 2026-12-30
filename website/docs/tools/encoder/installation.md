@@ -32,7 +32,7 @@ fds-encoder --version
 ```
 
 ```text
-0.1.0
+0.2.0
 ```
 
 The other pages in this section write `fds-encoder`.

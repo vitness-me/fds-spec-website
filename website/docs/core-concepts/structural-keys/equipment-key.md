@@ -591,7 +591,7 @@ An exercise key and the key of its main equipment can be checked against each ot
 2. a station in `l`: `cable`, `smith` or `landmine`;
 3. an implement in `l`. With several, the one listed first in the [implements table](#form-f): `l:band@hands+bell.dumb@hands` gives `bell.dumb`;
 4. an implement of unknown type, such as `?@chest`, which gives `FXE=1.0S/k:imp/f:?`;
-5. a support in `s` other than the floor, the one listed first in the supports table;
+5. a support in `s` that is equipment, the one listed first in the supports table. The floor and a wall are never equipment. Neither is a chair held as a brace: `chair@hands` while the body stands or kneels on the floor;
 6. `FXE=1.0S/k:none` for `l:none`;
 7. when nothing else applies, `FXE=1.0S/k:?`.
 

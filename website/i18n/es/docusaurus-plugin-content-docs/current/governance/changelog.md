@@ -13,6 +13,7 @@ El formato se inspira en Keep a Changelog, y el proyecto se adhiere al Versionad
 ## [Sin publicar]
 - Política de espacio de nombres de extensiones (borrador).
 - Casos de conformidad para las cuatro claves estructurales, en `specification/conformance/structural-keys/`.
+- Una pared, y una silla usada como sostén, nunca son el equipamiento principal de un ejercicio, como ya ocurría con el suelo. Ninguna clave se escribe de otra forma y no cambia ningún esquema.
 
 ## Lanzamiento de esquema — exercise 1.2.0, equipment 1.2.0, workout 1.2.0, muscle 1.1.0, muscle-category 1.1.0, prescription 1.1.0, program 1.1.0 (2026-11-26)
 

@@ -1,6 +1,6 @@
 // Checks an exercise key against the key of its main equipment. The facts both keys record are checked here, and are
 // never counted twice in a comparison.
-import { ACTION_PARENT, EQUIPMENT_TOKENS, GENERIC, MAC_VERBS, UNKNOWN } from './alphabet';
+import { ACTION_PARENT, EQUIPMENT_TOKENS, GENERIC, IMPLIED_POINTS, MAC_VERBS, UNKNOWN } from './alphabet';
 import { compareFxe } from './compare';
 import { FXE_HEADER } from './headers';
 import { motionActions, parseFxe, parseFxi } from './syntax';
@@ -12,14 +12,38 @@ const firstByOrder = (ts: string[]): string | undefined => [...ts].sort((a, b) =
 /** An exercise's main equipment: the exercise-key code that names it, when one does, and the equipment key that code stands for. */
 export interface MainEquipment { readonly token: string | undefined; readonly fxe: string }
 
+/** The exercise-key layers its main equipment is read from. Without `o`, the start is unknown. */
+interface EquipmentLayers { readonly l?: string; readonly s?: string; readonly o?: string }
+
+/** Supports that are never equipment. */
+const FURNITURE = ['floor', 'wall'];
+/** The starts whose body can stand or kneel on the floor while the hands hold a chair. */
+const BRACE_STARTS = ['standing', 'standing.bent', 'kneeling', 'kneeling.half'];
+
+/**
+ * The supports of an exercise key that are equipment: not the floor, not a wall, and not a chair held as a brace. A
+ * chair is a brace when it holds only the hands and no support but the floor carries a standing or kneeling body.
+ */
+function equipmentSupports({ s = '', o = UNKNOWN }: EquipmentLayers): string[] {
+  const start = o.split('>')[0]!;
+  const bodyPoints = IMPLIED_POINTS[start] ?? [];
+  const items = s.split('+').map((item) => {
+    const [token = '', points] = item.split('@');
+    return { token, points: points?.split(',') ?? bodyPoints };
+  });
+  const onFloor = BRACE_STARTS.includes(start) && items.every((i) => i.token === 'floor' || !i.points.some((p) => bodyPoints.includes(p)));
+  const isBrace = (i: (typeof items)[number]): boolean => i.token === 'chair' && onFloor && i.points.every((p) => p === 'hands');
+  return items.filter((i) => EQUIPMENT_TOKENS[i.token] !== undefined && !FURNITURE.includes(i.token) && !isBrace(i)).map((i) => i.token);
+}
+
 /**
  * The main equipment of an exercise key, the rule the builder and the checker share. In order: a machine or cardio
  * machine in `l`; else a station; else a load implement (an implement of unknown kind, `?@point` or `?@?`, gives
- * `k:imp/f:?` when no implement is known); else the first support other than the floor; else `k:none` for `l:none`;
- * else `k:?`.
+ * `k:imp/f:?` when no implement is known); else the first support that is equipment (the floor, a wall and a chair held
+ * as a brace are furniture); else `k:none` for `l:none`; else `k:?`.
  * Ties go to the earlier token in the token table.
  */
-export function mainEquipment(layers: { readonly l?: string; readonly s?: string }): MainEquipment {
+export function mainEquipment(layers: EquipmentLayers): MainEquipment {
   const S = `${FXE_HEADER}S/`;
   const l = layers.l ?? UNKNOWN;
   const items = l === UNKNOWN || l === GENERIC ? [] : l.split('+').map((i) => i.split(/[@*]/)[0]!);
@@ -29,11 +53,8 @@ export function mainEquipment(layers: { readonly l?: string; readonly s?: string
   const found = of(byKind(['mac', 'erg'])) ?? of(byKind(['stn'])) ?? of(byKind(['imp']));
   if (found !== undefined) return found;
   if (items.includes(UNKNOWN)) return { token: undefined, fxe: `${S}k:imp/f:?` };
-  const s = layers.s;
-  if (s !== undefined && s !== UNKNOWN && s !== GENERIC) {
-    const sup = firstByOrder(s.split('+').map((i) => i.split('@')[0]!).filter((t) => t !== UNKNOWN && t !== 'floor' && EQUIPMENT_TOKENS[t] !== undefined));
-    if (sup !== undefined) return { token: sup, fxe: EQUIPMENT_TOKENS[sup]!.fxe };
-  }
+  const sup = of(firstByOrder(equipmentSupports(layers)));
+  if (sup !== undefined) return sup;
   if (items.includes('none')) return { token: 'none', fxe: `${S}k:none` };
   return { token: undefined, fxe: `${S}k:?` };
 }

@@ -13,6 +13,7 @@ Format je inspirisan pristupom Keep a Changelog, a projekat se pridržava semant
 ## [Neobjavljeno]
 - Politika imenskog prostora ekstenzija (nacrt).
 - Slučajevi usaglašenosti za četiri strukturna ključa, u `specification/conformance/structural-keys/`.
+- Zid, kao i stolica koja služi samo za pridržavanje, nikada nisu glavna oprema vežbe, kao što to ni pod nije bio. Nijedan ključ se ne piše drugačije i nijedna šema se ne menja.
 
 ## Izdanje šeme — exercise 1.2.0, equipment 1.2.0, workout 1.2.0, muscle 1.1.0, muscle-category 1.1.0, prescription 1.1.0, program 1.1.0 (2026-11-26)
 
