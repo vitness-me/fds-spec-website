@@ -75,6 +75,7 @@ describe('furniture is never the main equipment', () => {
   test('a chair that only steadies the hands of a standing or kneeling body is passed over', () => {
     for (const o of ['standing', 'standing.bent', 'kneeling', 'kneeling.half']) expect(of(`m:hip.ext/o:${o}/s:chair@hands/l:none/x:u`), o).toBe(NONE);
     expect(of('m:hip.ext/o:standing/s:chair@hands+floor@feet/l:none')).toBe(NONE);
+    expect(of('m:hip.ext+kn.ext/o:standing>seated/s:chair@hands/l:none')).toBe(NONE);
   });
   test('a chair that carries the body is the main equipment', () => {
     for (const body of [
@@ -82,6 +83,7 @@ describe('furniture is never the main equipment', () => {
       'm:hip.ext+kn.ext/o:standing/s:chair@feet/l:none',
       'm:el.ext+sh.hadd/o:prone/s:chair@hands+floor@feet/l:none',
       'm:hip.ext/o:standing/s:chair/l:none',
+      'm:hip.ext/o:standing/s:chair@forearms,hands/l:none',
     ]) expect(of(body), body).toBe('FXE=1.0S/k:sup/f:chair');
   });
   test('a chair for the hands is not a brace when another support carries the body', () => {
