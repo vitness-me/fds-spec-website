@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### Changed
+
+- **A wall is never an exercise's main equipment, and neither is a chair held
+  as a brace.** Both are passed over like the floor. A chair is a brace when it
+  holds only the hands of a body that stands or kneels on the floor
+  (`o:standing/s:chair@hands`); a chair that carries the body still counts. A
+  wall sit with `l:none` now builds `FXE=1.0S/k:none`, not
+  `FXE=1.0S/k:sup/f:wall`, and `check --records` warns when a record's only
+  keyed equipment is that wall. Exercise keys are written as before.
+- `mainEquipment(layers)` also reads the start orientation, `o`. Without it, a
+  chair is never taken for a brace.
+
 ## [0.1.0] - 2026-11-26
 
 The first release. The 0.0.1 on npm before it is a deprecated placeholder

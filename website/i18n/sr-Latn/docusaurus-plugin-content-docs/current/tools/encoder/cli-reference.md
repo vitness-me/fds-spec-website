@@ -15,7 +15,7 @@ fds-encoder <command> [arguments] [flags]
 ```
 
 ```text
-fds-encoder 0.1.0: structural keys of the Fitness Data Standard
+fds-encoder 0.2.0: structural keys of the Fitness Data Standard
 
   fds-encoder check <key>...                     check keys and print each in its written form
   fds-encoder check --records <file.json> [--write <out.json>]
@@ -378,7 +378,7 @@ fds-encoder --version
 ```
 
 ```text
-0.1.0
+0.2.0
 ```
 
 `-v` radi isto.

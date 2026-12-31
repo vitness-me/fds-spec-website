@@ -9,7 +9,7 @@ sidebar_position: 1
 Construir, comprobar, comparar y emparejar claves estructurales.
 
 **Paquete:** `@vitness/fds-encoder`  
-**Versión:** 0.1.0  
+**Versión:** 0.2.0  
 **Licencia:** MIT
 
 ## Visión general {#overview}

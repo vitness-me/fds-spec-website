@@ -9,7 +9,7 @@ sidebar_position: 1
 Build, check, compare and match structural keys.
 
 **Package:** `@vitness/fds-encoder`  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **License:** MIT
 
 ## Overview

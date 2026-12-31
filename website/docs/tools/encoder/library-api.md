@@ -88,7 +88,7 @@ mainEquipment(parseFxi(squat).layers ?? {});
 | Function | Returns |
 |----------|---------|
 | `crossCheck(fxi, fxe)` | A list of `{ code, message }`, empty when the two keys agree |
-| `mainEquipment(layers)` | An exercise's main equipment from its `l` and `s` layers: `{ token, fxe }`, the exercise-key code that names it, when one does, and the equipment key it stands for |
+| `mainEquipment(layers)` | An exercise's main equipment from its `l`, `s` and `o` layers: `{ token, fxe }`, the exercise-key code that names it, when one does, and the equipment key it stands for |
 
 ## Muscles and categories
 

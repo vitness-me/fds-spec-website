@@ -31,10 +31,10 @@ node scripts/check-conformance.mjs
 
 ```text
 conformance cases against @vitness/fds-encoder
-  syntax             848/848 passed
+  syntax             855/855 passed
   compare            67/67 passed
-  build              73/73 passed
-  exerciseEquipment  32/32 passed
+  build              74/74 passed
+  exerciseEquipment  37/37 passed
   muscleInCategory   14/14 passed
 ```
 
@@ -80,10 +80,10 @@ node scripts/check-conformance.mjs --adapter ./my-adapter.mjs
 
 ```text
 conformance cases against my implementation
-  syntax             848/848 passed
+  syntax             855/855 passed
   compare            67/67 passed
-  build              0/73 passed, 73 skipped
-  exerciseEquipment  32/32 passed
+  build              0/74 passed, 74 skipped
+  exerciseEquipment  37/37 passed
   muscleInCategory   14/14 passed
 ```
 
@@ -93,10 +93,10 @@ When a case fails, the command lists it with what the case expects and what the 
 
 ```text
 conformance cases against my implementation
-  syntax             848/848 passed
+  syntax             855/855 passed
   compare            67/67 passed
-  build              0/73 passed, 73 skipped
-  exerciseEquipment  32/32 passed
+  build              0/74 passed, 74 skipped
+  exerciseEquipment  37/37 passed
   muscleInCategory   9/14 passed
 
 5 case(s) failed:

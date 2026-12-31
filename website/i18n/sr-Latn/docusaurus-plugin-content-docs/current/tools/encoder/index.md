@@ -9,7 +9,7 @@ sidebar_position: 1
 Gradite, proveravajte, upoređujte i uparujte strukturne ključeve.
 
 **Paket:** `@vitness/fds-encoder`  
-**Verzija:** 0.1.0  
+**Verzija:** 0.2.0  
 **Licenca:** MIT
 
 ## Pregled {#overview}
